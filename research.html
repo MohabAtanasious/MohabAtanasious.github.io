@@ -29,32 +29,16 @@
   <div class="thumb"><svg viewBox="0 0 160 90" aria-hidden="true"><path class="lim" d="M10 24H150"/><path class="hl" d="M10 74H28V56H46V38H64V24H104V44H122V62H150"/><path d="M10 74H150"/></svg></div>
   <div>
     <h2>Smart charging of vehicle fleets</h2>
-    <p>A charging operator has to serve every driver on time and also follow a reference power profile. A predictive controller can do both, but it needs to look far ahead, which makes it slow. We use deep reinforcement learning to choose, at every step, the weights that tell the controller how much the future matters. The controller keeps its constraints and can plan over a shorter window. In simulation it performed 4.3% better on average than the standard version, with less computing time.</p>
+    <p>A charging operator has to serve every driver on time and also follow a reference power profile. A predictive controller can do both, but it needs to look far ahead, which makes it slow. Deep reinforcement learning is used to choose, at every step, the weights that tell the controller how much the future matters. The controller keeps its constraints and can plan over a shorter window. In simulation it performed 4.3% better on average than the standard version, with less computing time.</p>
     <p><a href="publications.html#pub-fleet">Publication on this topic</a></p>
-    <figure>
-    <svg class="plot" id="plot" viewBox="0 0 480 330" role="img" aria-label="Plot of a predictive controller moving a system output to its set-point while the input stays within its limits">
-      <rect class="future" x="297.5" y="20" width="172.5" height="300"/>
-      <text x="10" y="14">Output</text><text x="305" y="38">Planned</text>
-      <line class="axis" x1="10" x2="470" y1="222" y2="222"/>
-      <line class="ref" id="ref" x1="10" x2="470"/>
-      <path class="past" id="ypast"/><path class="plan" id="yplan"/>
-      <line class="now" x1="297.5" x2="297.5" y1="20" y2="320"/>
-      <circle class="dot" id="dot" r="5.5"/>
-      <text x="10" y="243">Input</text><text class="limt" x="290" y="243" text-anchor="end">Input limits</text>
-      <line class="lim" x1="10" x2="470" y1="252" y2="252"/><line class="lim" x1="10" x2="470" y1="312" y2="312"/>
-      <path class="past" id="upast"/><path class="plan" id="uplan"/>
-    </svg>
-    <label class="ctl">Set-point <input type="range" id="setpoint" min="-1" max="1" step="0.01" value="0.7"></label>
-    <figcaption>A small example of predictive control. Move the set-point: at every step your browser solves a small predictive-control problem: it plans ahead (dashed), applies only the first move, then plans again without exceeding the input limits.</figcaption>
-  </figure>
-    <script src="assets/demo.js" defer></script>
+    
   </div>
 </section>
 <section class="topic" id="diabetes">
   <div class="thumb"><svg viewBox="0 0 160 90" aria-hidden="true"><rect class="band" x="10" y="34" width="140" height="28"/><path class="hl" d="M10 52C26 52 30 20 46 20S66 54 82 54S104 36 118 40S138 50 150 47"/></svg></div>
   <div>
     <h2>Insulin control for type 1 diabetes</h2>
-    <p>An artificial pancreas measures blood glucose and doses insulin automatically. Patients differ, meals are unpredictable and mistakes are dangerous. We have studied deep reinforcement learning controllers, including versions with explicit safety constraints and tests on virtual patients not seen in training, and predictive controllers built directly from data. All results so far are in simulation.</p>
+    <p>An artificial pancreas measures blood glucose and doses insulin automatically. Patients differ, meals are unpredictable and mistakes are dangerous. Different deep reinforcement learning controllers are studied, including versions with explicit safety constraints and tests on virtual patients not seen in training, as well as predictive controllers built directly from data. All results so far are in simulation.</p>
     <p><a href="publications.html#pub-diabetes">Publications on this topic</a></p>
   </div>
 </section>
@@ -62,15 +46,15 @@
   <div class="thumb"><svg viewBox="0 0 160 90" aria-hidden="true"><path d="M10 74H150"/><path d="M10 60C40 60 45 28 66 28S92 56 108 56S130 44 150 46"/><path class="hl" d="M10 60C46 60 60 40 78 26S96 12 100 8"/></svg></div>
   <div>
     <h2>Stability after a fault</h2>
-    <p>When a fault hits a transmission line, a generator stays in synchronism only if the fault is cleared quickly enough. The longest admissible duration is the critical clearing time, and finding it normally takes many simulations. We train a physics-informed neural network on the equations of the generator and embed it in a mixed-integer linear program that returns the clearing time directly, without knowing the region of attraction in advance. The network is judged on whether it predicts a stable or an unstable outcome close to the boundary, since a small average error says little about that.</p>
+    <p>When a fault hits a transmission line, a generator stays in synchronism only if the fault is cleared quickly enough. The longest admissible duration is the critical clearing time, and finding it normally takes many simulations. A physics-informed neural network is trained on the equations of the generator and embedded in a mixed-integer linear program that returns the clearing time directly, without knowing the region of attraction in advance. The network is judged on whether it predicts a stable or an unstable outcome close to the boundary, since a small average error says little about that.</p>
     <p><a href="publications.html#pub-stability">Publication on this topic</a></p>
   </div>
 </section>
 <section class="topic" id="medical">
   <div class="thumb"><svg viewBox="0 0 160 90" aria-hidden="true"><path d="M28 20H76V68H28Z"/><circle cx="52" cy="44" r="12"/><path class="hl" d="M100 16L138 30L124 72L86 58Z"/><circle class="fill" cx="112" cy="44" r="12"/></svg></div>
   <div>
-    <h2>Medical image classification</h2>
-    <p>Medical datasets are often small, and classifiers trained on them suffer for it. We let a reinforcement-learning agent decide how to modify each training image, instead of applying the same transformations to all of them. On a small set of gastrointestinal images this improved classification by more than 3%.</p>
+    <h2>Automatic augmentation of Medical image for classification task</h2>
+    <p>Medical datasets are often small, and classifiers trained on them suffer for it. A reinforcement-learning agent decides how to modify each training image, instead of applying the same transformations to all of them. On a small set of gastrointestinal images this improved classification by more than 3%.</p>
     <p><a href="publications.html#pub-medical">Publication on this topic</a></p>
   </div>
 </section>
@@ -78,7 +62,7 @@
   <div class="thumb"><svg viewBox="0 0 160 90" aria-hidden="true"><path d="M44 22H112V68H44ZM112 36H120V54H112"/><path class="fill" d="M50 28H84V62H50Z"/><path d="M10 45H44M120 45H150"/><path class="hl" d="M100 30L91 46H101L93 60"/></svg></div>
   <div>
     <h2>Storage in fast-charging stations</h2>
-    <p>A battery in a fast-charging station can absorb the peaks caused by the vehicles, so that the grid sees a lower and flatter load. Deciding how to use it is an optimal control problem that has to be solved again whenever the situation changes. We train physics-informed neural networks on the optimality conditions of the problem, so that the solution comes from evaluating the network and no longer from a numerical solver. Earlier work compared two ways of connecting the storage under uncertain demand. I have also studied how a station can keep working when its solar forecasts are falsified by a cyber-attack.</p>
+    <p>A battery in a fast-charging station can absorb the peaks caused by the vehicles, so that the grid sees a lower and flatter load. Deciding how to use it is an optimal control problem that has to be solved again whenever the situation changes. Physics-informed neural networks are trained on the optimality conditions of the problem, so that the solution comes from evaluating the network and no longer from a numerical solver. Earlier work compared two ways of connecting the storage under uncertain demand. </p>
     <p><a href="publications.html#pub-storage">Publications on this topic</a></p>
   </div>
 </section>
@@ -86,7 +70,7 @@
   <div class="thumb"><svg viewBox="0 0 160 90" aria-hidden="true"><path d="M30 76H66M48 76V58"/><path class="hl" d="M48 52L78 22L116 40"/><circle cx="48" cy="52" r="6"/><circle cx="78" cy="22" r="6"/><path d="M116 40l16-4M116 40l10 14"/></svg></div>
   <div>
     <h2>Robotics and teleoperation</h2>
-    <p>I connected a virtual-reality headset, haptic devices and a da Vinci research robot into one teleoperation system for teaching automatic control. The work covers the exchange of data between the devices and the geometry that turns the movements of the hand into movements of the robot. I was also part of the Sapienza team at the European Rover Challenge, in the group that wrote the software of the robotic arm.</p>
+    <p>Virtual-reality headset, haptic devices and a da Vinci research robot are connected into one teleoperation system for teaching automatic control. The work covers the exchange of data between the devices and the geometry that turns the movements of the hand into movements of the robot.</p>
     <p><a href="projects.html">Related projects</a></p>
   </div>
 </section>
@@ -94,7 +78,7 @@
   <div class="thumb"><svg viewBox="0 0 160 90" aria-hidden="true"><path d="M10 74H150"/><path class="fill" d="M104 74V57C116 65 130 70 148 72V74Z"/><path class="hl" d="M12 73C30 73 34 16 52 16S80 60 104 62S134 71 148 72"/><path class="lim" d="M104 12V74"/></svg></div>
   <div>
     <h2>Uncertainty in distribution networks</h2>
-    <p>Household demand is skewed and has heavy tails, so describing it with a Gaussian underestimates large deviations. Monte Carlo simulation handles this well but is too slow to run inside an optimization. We develop closed-form rules that carry the distributions through the power-flow equations without sampling. They make it possible to compute how much power a charging area may draw in each hour while keeping the risk of violating a network limit low. This is joint work with A. Michiorri of Mines Paris–PSL.</p>
+    <p>Household demand is skewed and has heavy tails, so describing it with a Gaussian underestimates large deviations. Monte Carlo simulation handles this well but is too slow to run inside an optimization. Closed-form rules that carry the distributions through the power-flow equations are developed without sampling. They make it possible to compute how much power a charging area may draw in each hour while keeping the risk of violating a network limit low.</p>
     <p><a href="publications.html#pub-uncertainty">Article under review</a></p>
   </div>
 </section>
